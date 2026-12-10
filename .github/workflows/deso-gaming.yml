@@ -46,7 +46,19 @@ jobs:
         with:
           gradle-version: '8.7'
       - name: Build APK
-        run: gradle --no-daemon assembleDebug
+        run: |
+          set +e
+          gradle --no-daemon assembleDebug --stacktrace > build.log 2>&1
+          RESULT=$?
+          cat build.log
+          exit $RESULT
+      - name: Upload build log
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: Deso-Gaming-build-log
+          path: build.log
+          if-no-files-found: ignore
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
