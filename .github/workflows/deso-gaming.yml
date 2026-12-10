@@ -28,15 +28,17 @@ jobs:
           PROJECT_DIR=$(dirname "$SETTINGS")
           cp -a "$PROJECT_DIR"/. .
 
-      - name: Package extracted source for inspection
-        run: |
-          tar -czf Deso-Gaming-extracted-source.tar.gz --exclude=.git --exclude=source --exclude='*.zip' --exclude=app/build .
-
       - name: Upload extracted source
         uses: actions/upload-artifact@v4
         with:
           name: Deso-Gaming-source
-          path: Deso-Gaming-extracted-source.tar.gz
+          path: |
+            app/
+            *.gradle
+            gradle.properties
+            gradle/
+            README*
+          if-no-files-found: error
 
       - name: Set up Java
         uses: actions/setup-java@v4
