@@ -32,8 +32,8 @@ public class MainActivity extends Activity {
         root.setPadding(dp(20),dp(26),dp(20),dp(24));
         scroll.addView(root,new ScrollView.LayoutParams(-1,-2));
 
-        root.addView(text("DESO  /  TOKYO GHOUL",13,GOLD,true));
-        TextView title=text("پنل گیمینگ DESO",27,Color.WHITE,true);
+        root.addView(text("DESO GAMING 1.8  /  TOKYO GHOUL",13,GOLD,true));
+        TextView title=text("پنل گیمینگ DESO  •  نسخه ۱.۸",27,Color.WHITE,true);
         title.setPadding(0,dp(8),0,dp(5)); root.addView(title);
         root.addView(text("تم تاریک با جزئیات قرمز؛ تنظیمات پنل شناور را مطابق سلیقه‌ات تغییر بده.",14,Color.LTGRAY,false));
 
