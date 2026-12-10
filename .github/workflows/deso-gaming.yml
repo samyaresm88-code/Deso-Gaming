@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: write
+  contents: read
 
 jobs:
   build:
@@ -15,8 +15,6 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
-        with:
-          token: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Extract project ZIP
         run: |
@@ -30,15 +28,15 @@ jobs:
           PROJECT_DIR=$(dirname "$SETTINGS")
           cp -a "$PROJECT_DIR"/. .
 
-      - name: Publish extracted source to working branch
+      - name: Package extracted source for inspection
         run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A -- ':!source' ':!app/build' ':!build'
-          if ! git diff --cached --quiet; then
-            git commit -m "build: expose extracted Android source for v1.7 updates"
-            git push
-          fi
+          tar -czf Deso-Gaming-extracted-source.tar.gz --exclude=.git --exclude=source --exclude='*.zip' --exclude=app/build .
+
+      - name: Upload extracted source
+        uses: actions/upload-artifact@v4
+        with:
+          name: Deso-Gaming-source
+          path: Deso-Gaming-extracted-source.tar.gz
 
       - name: Set up Java
         uses: actions/setup-java@v4
