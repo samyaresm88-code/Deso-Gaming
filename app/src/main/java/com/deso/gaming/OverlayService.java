@@ -41,7 +41,7 @@ public class OverlayService extends Service {
         panel=new LinearLayout(this); panel.setOrientation(LinearLayout.VERTICAL);
         panel.setPadding(dp(10),dp(7),dp(10),dp(7)); panel.setBackground(bg(0xE61A171B,dp(14)));
         LinearLayout top=new LinearLayout(this); top.setGravity(Gravity.CENTER_VERTICAL);
-        TextView brand=new TextView(this); brand.setText("DESO  •  GHOUL HUD");
+        TextView brand=new TextView(this); brand.setText("DESO 1.8  •  GHOUL HUD");
         brand.setTextColor(0xFFE0B55B); brand.setTextSize(11); brand.setTypeface(null,Typeface.BOLD);
         top.addView(brand,new LinearLayout.LayoutParams(0,dp(28),1));
         lockButton=new TextView(this); lockButton.setText("قفل"); lockButton.setTextColor(Color.WHITE);
