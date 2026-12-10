@@ -1,10 +1,12 @@
-
 name: Build Deso Gaming APK
 
 on:
   push:
     branches: [main, v1.7-ghoul-fps-honest]
   workflow_dispatch:
+
+permissions:
+  contents: write
 
 jobs:
   build:
@@ -13,10 +15,12 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Extract project ZIP
         run: |
-          mkdir source
+          mkdir -p source
           unzip -q Deso_Gaming_Android_Project_v1.5_CloudBuild.zip -d source
           SETTINGS=$(find source -name settings.gradle -print -quit)
           if [ -z "$SETTINGS" ]; then
@@ -25,6 +29,16 @@ jobs:
           fi
           PROJECT_DIR=$(dirname "$SETTINGS")
           cp -a "$PROJECT_DIR"/. .
+
+      - name: Publish extracted source to working branch
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A -- ':!source' ':!app/build' ':!build'
+          if ! git diff --cached --quiet; then
+            git commit -m "build: expose extracted Android source for v1.7 updates"
+            git push
+          fi
 
       - name: Set up Java
         uses: actions/setup-java@v4
