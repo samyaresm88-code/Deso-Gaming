@@ -3,7 +3,7 @@ name: Build Deso Gaming APK
 
 on:
   push:
-    branches: [main]
+    branches: [main, v1.7-ghoul-fps-honest]
   workflow_dispatch:
 
 jobs:
