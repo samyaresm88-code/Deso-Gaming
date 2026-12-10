@@ -53,7 +53,7 @@ public class OverlayService extends Service {
         wm.addView(panel,params); updateStats(); handler.post(updater);
     }
 
-    private void addMetric(String label,String initial,boolean unused){
+    private void addMetric(String label,String initial){
         LinearLayout cell=new LinearLayout(this);cell.setOrientation(1);cell.setGravity(Gravity.CENTER);
         TextView l=new TextView(this);l.setText(label);l.setTextColor(0xFFBFC4CE);l.setTextSize(10);l.setGravity(Gravity.CENTER);
         TextView value=new TextView(this);value.setText(initial);value.setTextColor(Color.WHITE);value.setTextSize(19);value.setTypeface(null,1);value.setGravity(Gravity.CENTER);
