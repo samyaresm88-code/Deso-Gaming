@@ -33,10 +33,10 @@ public class OverlayService extends Service {
         panel=new LinearLayout(this); panel.setOrientation(LinearLayout.HORIZONTAL);
         panel.setGravity(Gravity.CENTER_VERTICAL); panel.setPadding(dp(12),dp(7),dp(12),dp(7));
         panel.setBackground(bg(0xD91B1D21,dp(30)));
-        addMetric("FPS","--",null);
-        addMetric("CPU %","--",null);
-        addMetric("GPU %","--",null);
-        addMetric("RAM %","--",null);
+        addMetric("FPS","--");
+        addMetric("CPU %","--");
+        addMetric("GPU %","--");
+        addMetric("RAM %","--");
         params=new WindowManager.LayoutParams(WindowManager.LayoutParams.WRAP_CONTENT,dp(58),
             WindowManager.LayoutParams.TYPE_APPLICATION_OVERLAY,
             WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE|WindowManager.LayoutParams.FLAG_LAYOUT_IN_SCREEN,
